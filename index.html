@@ -22,8 +22,11 @@
   </head>
   <body>
     <div class="main">
+      <!-- ══ Overlay for the mobile sidebar drawer (new) ══ -->
+      <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
       <!-- ══════════ SIDEBAR ══════════ -->
-      <div class="sidebar">
+      <div class="sidebar" id="sidebar">
         <div class="nav">
           <div class="nav-option" style="opacity: 1">
             <i class="fa-solid fa-house"></i>
@@ -64,6 +67,11 @@
       <!-- ══════════ MAIN CONTENT ══════════ -->
       <div class="main-content">
         <div class="sticky-nav">
+          <!-- ══ Hamburger menu — visible only on mobile via CSS (new) ══ -->
+          <button class="menu-toggle" id="menuToggle" title="Menu">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
           <div class="nav-icons">
             <img src="images/backward_icon.png" />
             <img src="images/forward_icon.png" class="hide" />

@@ -588,3 +588,45 @@ document.addEventListener("click", (e) => {
 //  INIT
 // ============================================================
 bindCardClicks();
+
+// ============================================================
+//  MOBILE SIDEBAR TOGGLE (new — for the responsive layout)
+//  Append this block to the end of your existing music.js
+// ============================================================
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function openSidebar() {
+  sidebar.classList.add("open");
+  sidebarOverlay.classList.add("open");
+}
+function closeSidebar() {
+  sidebar.classList.remove("open");
+  sidebarOverlay.classList.remove("open");
+}
+
+if (menuToggle && sidebar && sidebarOverlay) {
+  menuToggle.addEventListener("click", () => {
+    if (sidebar.classList.contains("open")) {
+      closeSidebar();
+    } else {
+      openSidebar();
+    }
+  });
+
+  sidebarOverlay.addEventListener("click", closeSidebar);
+
+  // close a couple of the sidebar's own links too (nice on mobile)
+  sidebar.querySelectorAll("a, .badge").forEach((el) => {
+    el.addEventListener("click", () => {
+      if (window.innerWidth <= 820) closeSidebar();
+    });
+  });
+
+  // if the window is resized back up to desktop width, make sure the
+  // drawer isn't left open underneath the now-static sidebar
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 820) closeSidebar();
+  });
+}
